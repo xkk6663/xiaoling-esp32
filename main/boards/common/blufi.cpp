@@ -68,7 +68,7 @@ void esp_blufi_btc_deinit(void);
 // mbedTLS for security
 #include "esp_crc.h"
 #include "esp_random.h"
-#include "mbedtls/md5.h"
+#include "md5_compat.h"
 #include "ssid_manager.h"
 
 // Logging Tag
@@ -682,7 +682,7 @@ void Blufi::_dh_negotiate_data_handler(uint8_t *data, int len, uint8_t **output_
                 return;
             }
 
-            ret = mbedtls_md5(m_sec->share_key, m_sec->share_len, m_sec->psk);
+            ret = esp_md5(m_sec->share_key, m_sec->share_len, m_sec->psk);
             if (ret != 0) {
                 ESP_LOGE(BLUFI_TAG, "mbedtls_md5 failed: %d", ret);
                 btc_blufi_report_error(ESP_BLUFI_CALC_MD5_ERROR);

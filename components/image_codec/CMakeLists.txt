@@ -6,8 +6,8 @@ if(NOT IMAGE_CODEC_TARGET STREQUAL "esp32")
         "src/image_to_jpeg.cpp"
         "src/jpeg_to_image.c"
     )
-    set(IMAGE_CODEC_REQUIRES esp_jpeg esp_new_jpeg esp_image_effects esp_video)
-    if(IMAGE_CODEC_TARGET STREQUAL "esp32p4")
+    set(IMAGE_CODEC_REQUIRES espressif__esp_jpeg espressif__esp_new_jpeg espressif__esp_image_effects espressif__esp_video)
+    if(IMAGE_CODEC_TARGET STREQUAL "esp32p4" OR IMAGE_CODEC_TARGET STREQUAL "esp32s31")
         list(APPEND IMAGE_CODEC_REQUIRES esp_driver_jpeg)
     endif()
 else()

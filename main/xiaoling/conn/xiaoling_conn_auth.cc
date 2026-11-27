@@ -7,7 +7,7 @@
 
 #include <cJSON.h>
 #include <esp_log.h>
-#include <mbedtls/md5.h>
+#include <esp_rom_md5.h>
 
 #include <cctype>
 #include <cstdio>
@@ -33,11 +33,11 @@ std::string Trim(const std::string& value) {
 }
 
 std::string CalculateChecksum(const std::string& input) {
-    unsigned char digest[16] = {};
-    if (mbedtls_md5(reinterpret_cast<const unsigned char*>(input.data()),
-                    input.size(), digest) != 0) {
-        return {};
-    }
+    unsigned char digest[ESP_ROM_MD5_DIGEST_LEN] = {};
+    md5_context_t ctx;
+    esp_rom_md5_init(&ctx);
+    esp_rom_md5_update(&ctx, input.data(), input.size());
+    esp_rom_md5_final(digest, &ctx);
 
     char checksum[33] = {};
     for (size_t i = 0; i < sizeof(digest); ++i) {

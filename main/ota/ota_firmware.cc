@@ -16,7 +16,7 @@
 #include <cstdio>
 #include <ctime>
 
-#include <mbedtls/md5.h>
+#include "md5_compat.h"
 
 #define TAG "OtaFirmware"
 
@@ -24,7 +24,7 @@ namespace {
 
 std::string CalculateMd5Hex(const std::string& input) {
     unsigned char digest[16] = {};
-    if (mbedtls_md5(reinterpret_cast<const unsigned char*>(input.data()), input.size(), digest) != 0) {
+    if (esp_md5(reinterpret_cast<const unsigned char*>(input.data()), input.size(), digest) != 0) {
         return {};
     }
 

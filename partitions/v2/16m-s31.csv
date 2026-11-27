@@ -1,0 +1,22 @@
+# ESP-IDF Partition Table
+# ESP32-S31-Korvo-1（16MB Flash）专用布局
+#
+# 与官方 v2/16m.csv 的差异：
+#   1) 双 OTA 槽从 0x470000(4.63MB) 扩到 0x5A0000(5.63MB)，每个槽多约 1.2MB；
+#   2) 资源分区按实际镜像大小收紧（tone 315KB、emoji 454KB、wake_word 1KB），
+#      腾出的空间全部让给 app 与 respak；
+#   3) 分区名、类型保持不变，代码按名字查找，不依赖偏移。
+#
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     0x9000,    0x4000,
+otadata,  data, ota,     0xd000,    0x2000,
+phy_init, data, phy,     0xf000,    0x1000,
+ota_0,    app,  ota_0,   0x20000,   0x5a0000,
+ota_1,    app,  ota_1,   ,          0x5a0000,
+# Split resource partitions mirror the ARCS-MINI resource contract. Each
+# image is a standalone ROMFS and can be replaced independently over HTTP.
+tone,     data, spiffs,  0xb60000,  0x80000
+emoji,    data, spiffs,  0xbe0000,  0x80000
+wake_word,data, spiffs,  0xc60000,  0x10000
+respak,   data, spiffs,  0xc70000,  0x300000
+miniapp_src,data, 0x40,  0xf70000,  0x82000,

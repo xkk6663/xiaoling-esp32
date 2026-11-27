@@ -3,7 +3,7 @@
 #include <esp_crc.h>
 #include <esp_heap_caps.h>
 #include <esp_partition.h>
-#include <mbedtls/md5.h>
+#include "md5_compat.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -52,18 +52,18 @@ bool ValidHeader(const Header &header) {
 
 bool VerifyFlash(const esp_partition_t *partition, size_t offset,
                  const miniapp_package_t &package) {
-    mbedtls_md5_context context;
-    mbedtls_md5_init(&context);
-    bool ok = mbedtls_md5_starts(&context) == 0;
+    esp_md5_context context;
+    esp_md5_init(&context);
+    bool ok = esp_md5_starts(&context) == 0;
     uint8_t buffer[256], digest[16];
     for (size_t done = 0; ok && done < package.size;) {
         const size_t bytes = std::min(sizeof(buffer), size_t(package.size) - done);
         ok = esp_partition_read(partition, offset + done, buffer, bytes) == ESP_OK &&
-             mbedtls_md5_update(&context, buffer, bytes) == 0;
+             esp_md5_update(&context, buffer, bytes) == 0;
         done += bytes;
     }
-    ok = ok && mbedtls_md5_finish(&context, digest) == 0;
-    mbedtls_md5_free(&context);
+    ok = ok && esp_md5_finish(&context, digest) == 0;
+    esp_md5_free(&context);
     char hash[33];
     if (ok) {
         for (unsigned i = 0; i < sizeof(digest); ++i) snprintf(hash + i * 2, 3, "%02x", digest[i]);

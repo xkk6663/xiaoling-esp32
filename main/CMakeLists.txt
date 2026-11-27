@@ -291,6 +291,11 @@ elseif(CONFIG_BOARD_TYPE_XMINI_C3)
     set(BOARD_TYPE "xmini-c3")
     set(BUILTIN_TEXT_FONT font_puhui_basic_14_1)
     set(BUILTIN_ICON_FONT font_awesome_14_1)
+elseif(CONFIG_BOARD_TYPE_ESP32_S31_KORVO_1)
+    set(BOARD_TYPE "esp32-s31-korvo-1")
+    set(BUILTIN_TEXT_FONT font_puhui_basic_20_4)
+    set(BUILTIN_ICON_FONT font_awesome_20_4)
+    set(DEFAULT_EMOJI_COLLECTION twemoji_64)
 elseif(CONFIG_BOARD_TYPE_ESP_KORVO2_V3)
     set(BOARD_TYPE "esp32s3-korvo2-v3")
     set(BUILTIN_TEXT_FONT font_puhui_basic_20_4)
@@ -805,7 +810,7 @@ endif()
 
 idf_component_register(SRCS ${SOURCES}
                     INCLUDE_DIRS ${INCLUDE_DIRS}
-                    REQUIRES lua esp_http_client mbedtls json nvs_flash espressif__adc_battery_estimation esp_adc efuse console spi_flash app_update esp_app_format esp_psram 78__esp-opus bt fatfs
+                    REQUIRES lua esp_http_client mbedtls espressif__cjson nvs_flash espressif__adc_battery_estimation esp_adc efuse console spi_flash app_update esp_app_format esp_psram 78__esp-opus bt fatfs
                     PRIV_REQUIRES ${MAIN_PRIV_REQUIRES_EXTRA}
                     WHOLE_ARCHIVE
                     EMBED_FILES ${MWW_EMBED_FILES}

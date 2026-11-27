@@ -25,7 +25,7 @@
 
 #include "mbedtls/aes.h"
 #include "mbedtls/dhm.h"
-#include "mbedtls/md5.h"
+#include "md5_compat.h"
 #include "esp_crc.h"
 
 /*
@@ -145,7 +145,7 @@ void blufi_dh_negotiate_data_handler(uint8_t *data, int len, uint8_t **output_da
             return;
         }
 
-        ret = mbedtls_md5(blufi_sec->share_key, blufi_sec->share_len, blufi_sec->psk);
+        ret = esp_md5(blufi_sec->share_key, blufi_sec->share_len, blufi_sec->psk);
 
         if (ret) {
             BLUFI_ERROR("%s mbedtls_md5 failed %d\n", __func__, ret);

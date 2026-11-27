@@ -1,0 +1,17 @@
+{
+    "target": "esp32s31",
+    "builds": [
+        {
+            "name": "esp32-s31-korvo-1",
+            "sdkconfig_append": [
+                "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y",
+                "CONFIG_PARTITION_TABLE_CUSTOM=y",
+                "CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\"partitions/v2/16m-s31.csv\"",
+                "CONFIG_USE_DEVICE_AEC=y",
+                "# CONFIG_CAMERA_OV3660 is not set",
+                "# CONFIG_ESP_VIDEO_ENABLE_DVP_VIDEO_DEVICE is not set",
+                "# CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP is not set"
+            ]
+        }
+    ]
+}
